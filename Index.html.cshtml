@@ -1,0 +1,34 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Twisted Layered Reservoir Calculator";
+}
+
+<h2>Twisted Layered Reservoir Volume Calculator</h2>
+
+<form method="post">
+    <label>Height (m):</label>
+    <input asp-for="Height" /><br /><br />
+
+    <label>Base Radius A (m):</label>
+    <input asp-for="BaseA" /><br /><br />
+
+    <label>Top Radius A (m):</label>
+    <input asp-for="TopA" /><br /><br />
+
+    <label>Base Radius B (m):</label>
+    <input asp-for="BaseB" /><br /><br />
+
+    <label>Top Radius B (m):</label>
+    <input asp-for="TopB" /><br /><br />
+
+    <label>Number of Layers:</label>
+    <input asp-for="Layers" /><br /><br />
+
+    <button type="submit">Compute Volume</button>
+</form>
+
+@if (Model.Volume > 0)
+{
+    <h3>Volume: @Model.Volume.ToString("F2") cubic meters</h3>
+}
